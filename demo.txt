@@ -1,0 +1,100 @@
+# 📄 `shell.txt` — tu wordlist de webshells
+
+Perfecto, entonces tu wordlist se llama **`shell.txt`** (no `shelllist.txt`). Corrijo todos los comandos.
+
+---
+
+## ✅ Tu archivo `shell.txt`
+
+## 🎯 Comando MAESTRO corregido (`shell.txt`)
+
+```bash
+python3 webshell_scanner.py \
+  -u https://demo.owasp-juice.shop/ \
+  -s shell.txt \
+  --dirb \
+  -t 20 \
+  -v \
+  -f json \
+  -o reporte_juiceshop.json
+```
+
+---
+
+## 🔍 Todas las funciones, una por una (con `shell.txt`)
+
+### 1️⃣ Escaneo básico
+```bash
+python3 webshell_scanner.py -u https://demo.owasp-juice.shop/ -s shell.txt -v
+```
+
+### 2️⃣ Alta concurrencia
+```bash
+python3 webshell_scanner.py -u https://demo.owasp-juice.shop/ -s shell.txt -t 20 -v
+```
+
+### 3️⃣ Dirb
+```bash
+python3 webshell_scanner.py -u https://demo.owasp-juice.shop/ -s shell.txt --dirb -v
+```
+
+### 4️⃣ JSON
+```bash
+python3 webshell_scanner.py -u https://demo.owasp-juice.shop/ -s shell.txt --dirb -t 20 -f json -o reporte.json
+cat reporte.json | python3 -m json.tool
+```
+
+### 5️⃣ Silencioso
+```bash
+python3 webshell_scanner.py -u https://demo.owasp-juice.shop/ -s shell.txt --dirb -f json -o reporte_silent.json 2>/dev/null
+```
+
+---
+
+## 🚀 Script todo-en-uno corregido
+
+```bash
+#!/bin/bash
+# test_juiceshop.sh — prueba todas las funciones del scanner
+
+TARGET="https://demo.owasp-juice.shop/"
+SHELLS="shell.txt"
+
+echo "=== 1. Escaneo básico ==="
+python3 webshell_scanner.py -u "$TARGET" -s "$SHELLS" -v
+
+echo "=== 2. Alta concurrencia ==="
+python3 webshell_scanner.py -u "$TARGET" -s "$SHELLS" -t 20 -v
+
+echo "=== 3. Dirb ==="
+python3 webshell_scanner.py -u "$TARGET" -s "$SHELLS" --dirb -v
+
+echo "=== 4. JSON completo ==="
+python3 webshell_scanner.py -u "$TARGET" -s "$SHELLS" --dirb -t 20 -f json -o reporte.json
+cat reporte.json | python3 -m json.tool
+
+echo "=== 5. Modo silencioso ==="
+python3 webshell_scanner.py -u "$TARGET" -s "$SHELLS" --dirb -f json -o reporte_silent.json 2>/dev/null
+
+echo "=== ✅ Todas las pruebas completadas ==="
+```
+
+```bash
+chmod +x test_juiceshop.sh
+./test_juiceshop.sh
+```
+
+---
+
+## 📝 Resumen de cambios
+
+| Antes | Ahora |
+|-------|-------|
+| `-s shelllist.txt` | ✅ `-s shell.txt` |
+| `shelllist.txt` | ✅ `shell.txt` |
+
+Todo lo demás igual. 👍
+
+---
+
+¿Quieres que te prepare una **`dirlist.txt` optimizada para Juice Shop** (con rutas reales como `/rest/products`, `/api/Users`, `/ftp`, `/assets`) para que el `--dirb` dé resultados seguros? 🎯
