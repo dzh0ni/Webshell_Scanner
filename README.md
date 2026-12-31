@@ -39,9 +39,13 @@ para identificar posibles shells subidas por atacantes.
 - 🔍 Escaneo de rutas comunes y listas personalizadas (`shelllist.txt`).
 - 🌐 Soporte para HTTP y HTTPS.
 - 🎨 Detección por **código de estado**, **longitud de respuesta** y **firmas**.
+- 🕵️ **Detección de soft-404** para reducir falsos positivos.
+- 📂 **Descubrimiento de directorios con Dirb** (`--dirb`), con wordlist y args personalizables.
+- 🍪 Soporte de **cookies** para targets autenticados (`--cookies`).
+- 🌐 Soporte de **proxy** para Burp/ZAP o pivoting (`--proxy`).
 - ⏱️ Control de timeout y hilos para escaneos rápidos.
-- 📄 Salida en consola y exportación de resultados (txt, json, csv).
-- 🧩 Ligero: solo depende de librerías estándar de Python + `requests`.
+- 📄 Salida en consola y exportación de resultados (`txt`, `json`, `csv`).
+- 🧩 Ligero: solo depende de `requests` + `colorama` + `tqdm`.
 
 ---
 
@@ -49,6 +53,7 @@ para identificar posibles shells subidas por atacantes.
 
 - **Python 3.8+** (ya incluido en Kali, ParrotOS y Arch)
 - `pip`
+- **Dirb** (opcional, solo si usas `--dirb`): `sudo apt install -y dirb`
 - Conexión al objetivo (red local o remota)
 
 ---
@@ -137,25 +142,31 @@ El script usa `urljoin()` para construir las rutas. Sin la barra final,
 ❌ https://target.com/admin
 ```
 
+> 💡 **Nota:** el script normaliza la URL al arrancar (añade `http://` si
+> falta y colapsa barras duplicadas), pero **no puede adivinar** si querías
+> escanear un subdirectorio sin barra final. Por eso la regla sigue vigente.
+
 ---
 
 ## 🎛️ Opciones
 
 | Flag | Descripción | Por defecto |
 |------|-------------|-------------|
-| `-u, --url` | URL objetivo (incluir `/` final) | — |
-| `-s, --shelllist` | Archivo con la lista de rutas | `shelllist.txt` |
+| `-u, --url` | URL objetivo (incluir `/` final) | **requerido** |
+| `-s, --shell` | Archivo con la lista de rutas/shells | **requerido** |
+| `-d, --directories` | Archivo con lista de directorios a escanear | — |
+| `--dirb` | Ejecutar Dirb antes del escaneo | `off` |
+| `--dirb-wordlist` | Wordlist personalizada para Dirb | — |
+| `--dirb-args` | Argumentos extra para Dirb (ej. `'-S -r'`) | — |
 | `-t, --threads` | Número de hilos concurrentes | `10` |
-| `--timeout` | Timeout por petición (segundos) | `5` |
-| `--dirb` | Activar descubrimiento de directorios | `off` |
-| `--cookies` | Cookies para escaneos autenticados | — |
-| `--proxy` | Proxy (ej. `http://127.0.0.1:8080`) | — |
+| `-T, --timeout` | Timeout por petición (segundos) | `5` |
 | `-o, --output` | Guardar resultados en archivo | — |
 | `-f, --format` | Formato de salida: `txt`, `json`, `csv` | `txt` |
+| `--no-verify` | Omitir verificación soft-404 | `off` |
+| `--cookies` | Cookies para escaneos autenticados | — |
+| `--proxy` | Proxy (ej. `http://127.0.0.1:8080`) | — |
 | `-v, --verbose` | Salida detallada | `off` |
 | `-h, --help` | Mostrar ayuda | — |
-
-> 💡 Ajusta los nombres/flags a lo que **realmente** implementa tu script. No documentes lo que no exista.
 
 ---
 
@@ -182,7 +193,7 @@ python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -o found.jso
 **Ajustar hilos y timeout:**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -t 20 --timeout 8
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -t 20 -T 8
 ```
 
 **Escaneo autenticado a través de proxy (Burp):**
@@ -192,10 +203,23 @@ python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt \
   --cookies "PHPSESSID=abc123; auth=1" --proxy http://127.0.0.1:8080
 ```
 
-**Descubrimiento de directorios:**
+**Descubrimiento de directorios con Dirb:**
 
 ```bash
 python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt --dirb
+```
+
+**Dirb con wordlist y args personalizados:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt \
+  --dirb --dirb-wordlist /usr/share/wordlists/dirb/big.txt --dirb-args "-S -r"
+```
+
+**Escanear una lista de directorios concreta:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -d dirs.txt
 ```
 
 ---
@@ -214,7 +238,8 @@ Webshell_Scanner/
 └── LICENSE
 ```
 
-> 💡 **Nota:** La wordlist `shelllist.txt` puede personalizarse o reemplazarse con la tuya propia usando el parámetro `-s / --shelllist`.
+> 💡 **Nota:** La wordlist `shelllist.txt` puede personalizarse o reemplazarse
+> con la tuya propia usando el parámetro `-s / --shell`.
 
 ---
 
@@ -223,11 +248,13 @@ Webshell_Scanner/
 | Problema | Causa | Solución |
 |----------|-------|----------|
 | No encuentra nada | Falta la barra final en la URL | Añade `/` al final |
+| `error: the following arguments are required: -s/--shell` | No pasaste lista de shells | Usa `-s shelllist.txt` |
+| `Dirb is not installed` | `dirb` no está en el PATH | `sudo apt install -y dirb` |
 | `externally-managed-environment` | `pip` bloqueado por el SO | Usa un entorno virtual |
 | `ModuleNotFoundError` | Dependencias no instaladas | `pip install -r requirements.txt` |
 | `command not found: python3` | Python no instalado | `sudo apt install python3` (Kali/Parrot) o `sudo pacman -S python` (Arch) |
-| Escaneo muy lento | Timeout alto / pocos hilos | Baja `--timeout`, sube `-t` |
-| Falsos positivos | Firmas genéricas | Revisa manualmente los resultados |
+| Escaneo muy lento | Timeout alto / pocos hilos | Baja `-T`, sube `-t` |
+| Falsos positivos | Firmas genéricas | Revisa manualmente o quita `--no-verify` |
 
 ---
 
