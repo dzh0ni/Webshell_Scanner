@@ -1,6 +1,4 @@
-﻿![logo](https://raw.githubusercontent.com/dzh0ni/Webshell_Scanner/refs/heads/main/Imagenes/webshell_scanner.jpg)
-
-# 🐚 WebShell Scanner (Unified)
+﻿# 🐚 WebShell Scanner (Unified)
 
 ![Platform](https://img.shields.io/badge/platform-Kali%20%7C%20Parrot%20%7C%20Arch-blue?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.8%2B-yellow?style=flat-square)
@@ -23,6 +21,7 @@ Herramienta de pentesting que **unifica `dirb` + `kdirb` + detección de webshel
 - [Requisitos](#️-requisitos)
 - [Instalación](#-instalación)
 - [Uso](#-uso)
+- [🚀 Escaneo simple](#-escaneo-simple)
 - [⚠️ Uso importante de la URL](#️-uso-importante-de-la-url)
 - [Opciones](#️-opciones)
 - [Ejemplos](#-ejemplos)
@@ -40,7 +39,7 @@ Herramienta de pentesting que **unifica `dirb` + `kdirb` + detección de webshel
 
 ## ✨ Características
 
-- 🔍 Escaneo de rutas comunes y listas personalizadas (`shelllist.txt`).
+- 🔍 Escaneo de rutas comunes y listas personalizadas (`shell.txt`).
 - 🌐 Soporte para HTTP y HTTPS.
 - 🎨 Detección por **código de estado**, **longitud de respuesta** y **firmas**.
 - 🕵️ **Detección de soft-404** para reducir falsos positivos.
@@ -125,8 +124,38 @@ python3 webshell_scanner.py -u <URL> -s <shelllist>
 ### Ejemplo rápido
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt
 ```
+
+---
+
+## 🚀 Escaneo simple
+
+La forma **más simple y básica** de usar las herramientas — sin flags extra,
+sin recursividad, sin exportar resultados. Ideal para un primer barrido rápido.
+
+### 1️⃣ Descubrimiento de directorios (kdirb)
+
+```bash
+python3 kdirb.py -u http://192.168.101.129/
+```
+
+### 2️⃣ Escaneo de webshells (webshell_scanner)
+
+```bash
+python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt
+```
+
+**Todo en una línea:**
+
+```bash
+python3 kdirb.py -u http://192.168.101.129/ && \
+python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt
+```
+
+> 💡 Estos son los comandos mínimos. Si quieres recursividad, exportación
+> JSON/CSV o modo verbose, mira la sección [Pipeline kdirb → scanner](#-pipeline-kdirb--scanner)
+> y [Ejemplos](#-ejemplos).
 
 ---
 
@@ -135,7 +164,7 @@ python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt
 **Siempre incluye la barra final `/`** al pasar la URL objetivo:
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt
 ```
 
 ### ¿Por qué la barra final?
@@ -189,51 +218,51 @@ El script usa `urljoin()` para construir las rutas. Sin la barra final,
 **Escaneo básico:**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt
 ```
 
 **Subdirectorio (¡ojo con la barra final!):**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/uploads/ -s shelllist.txt
+python3 webshell_scanner.py -u https://target.com/uploads/ -s shell.txt
 ```
 
 **Guardar resultados en JSON y modo verbose:**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -o found.json -f json -v
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt -o found.json -f json -v
 ```
 
 **Ajustar hilos y timeout:**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -t 20 -T 8
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt -t 20 -T 8
 ```
 
 **Escaneo autenticado a través de proxy (Burp):**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt \
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt \
   --cookies "PHPSESSID=abc123; auth=1" --proxy http://127.0.0.1:8080
 ```
 
 **Descubrimiento de directorios con Dirb:**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt --dirb
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt --dirb
 ```
 
 **Dirb con wordlist y args personalizados:**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt \
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt \
   --dirb --dirb-wordlist /usr/share/wordlists/dirb/big.txt --dirb-args "-S -r"
 ```
 
 **Escanear una lista de directorios concreta:**
 
 ```bash
-python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -d dirs.txt
+python3 webshell_scanner.py -u https://target.com/ -s shell.txt -d dirs.txt
 ```
 
 ---
@@ -247,14 +276,14 @@ El flujo recomendado en un pentest:
 python3 kdirb.py -u http://192.168.101.129/ -R -d 2 -j
 
 # Paso 2: escanear webshells en los directorios descubiertos
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shelllist.txt -d kdirb_directories.txt -o results.json -f json
+python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json
 ```
 
 **Todo en una línea:**
 
 ```bash
 python3 kdirb.py -u http://192.168.101.129/ -R -d 2 -j && \
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shelllist.txt -d kdirb_directories.txt -o results.json -f json
+python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json
 ```
 
 ---
@@ -308,19 +337,31 @@ http://192.168.101.129/index.php
 ```
 Webshell_Scanner/
 ├── Imagenes/
-│   └── webshell_scanner.jpg   # Logo del proyecto
-├── kdirb.py                   # Descubrimiento de directorios/archivos
-├── webshell_scanner.py        # Script principal (unificado)
-├── kdirb_directories.txt      # Salida de kdirb → entrada del scanner
-├── shelllist.txt              # Lista de rutas por defecto
-├── requirements.txt           # Dependencias
-├── CHANGELOG.md               # Historial de cambios
-├── README.md                  # Este archivo
+│   ├── kdirb.png               # Captura de kdirb
+│   └── webshell_scanner.png    # Captura del scanner
+├── kdirb.py                    # Descubrimiento de directorios/archivos
+├── webshell_scanner.py         # Script principal (unificado)
+├── shell.txt                   # Lista de rutas por defecto
+├── requirements.txt            # Dependencias
+├── CHANGELOG.md                # Historial de cambios
+├── README.md                   # Este archivo
 └── LICENSE
 ```
 
-> 💡 **Nota:** La wordlist `shelllist.txt` puede personalizarse o reemplazarse
+> 💡 **Nota:** La wordlist `shell.txt` puede personalizarse o reemplazarse
 > con la tuya propia usando el parámetro `-s / --shell`.
+
+---
+
+## 📸 Capturas
+
+### kdirb — Descubrimiento de directorios
+
+![kdirb](https://raw.githubusercontent.com/dzh0ni/Webshell_Scanner/refs/heads/main/Imagenes/kdirb.png)
+
+### webshell_scanner — Detección de webshells
+
+![webshell_scanner](https://raw.githubusercontent.com/dzh0ni/Webshell_Scanner/refs/heads/main/Imagenes/webshell_scanner.png)
 
 ---
 
@@ -329,7 +370,7 @@ Webshell_Scanner/
 | Problema | Causa | Solución |
 |----------|-------|----------|
 | No encuentra nada | Falta la barra final en la URL | Añade `/` al final |
-| `error: the following arguments are required: -s/--shell` | No pasaste lista de shells | Usa `-s shelllist.txt` |
+| `error: the following arguments are required: -s/--shell` | No pasaste lista de shells | Usa `-s shell.txt` |
 | `Dirb is not installed` | `dirb` no está en el PATH | `sudo apt install -y dirb` |
 | `externally-managed-environment` | `pip` bloqueado por el SO | Usa un entorno virtual |
 | `ModuleNotFoundError` | Dependencias no instaladas | `pip install -r requirements.txt` |
@@ -384,3 +425,4 @@ Las listas y enlaces de terceros pertenecen a sus respectivos autores y se rigen
 <p align="right">
   <img src="https://img.shields.io/badge/Developer%20by-dZh0ni-blue?style=flat-square" alt="NG">
 </p>
+```
