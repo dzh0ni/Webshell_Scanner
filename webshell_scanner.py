@@ -12,6 +12,26 @@
 #   v2.0.2 - Added --cookies and --proxy (reusable requests.Session,
 #            keep-alive + connection reuse for faster scanning).
 #
+#   ── EJEMPLOS (target: ColdBox / HTB) ────────────────────────────────
+#
+#   Escaneo básico:
+#     python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt
+#
+#   Con directorios de kdirb:
+#     python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt
+#
+#   Con dirb integrado:
+#     python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt --dirb
+#
+#   Salida JSON + verbose:
+#     python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json -v
+#
+#   Con proxy (Burp) + cookies:
+#     python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt --proxy http://127.0.0.1:8080 --cookies "session=abc123"
+#
+#   Pipeline kdirb → scanner (una línea):
+#     python3 kdirb.py -u http://192.168.101.129/ -R -d 2 -j && python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json
+#
 #====================================================
 
 import argparse
