@@ -425,4 +425,4 @@ Las listas y enlaces de terceros pertenecen a sus respectivos autores y se rigen
 <p align="right">
   <img src="https://img.shields.io/badge/Developer%20by-dZh0ni-blue?style=flat-square" alt="NG">
 </p>
-```
+
