@@ -1,179 +1,240 @@
 ﻿![logo](https://raw.githubusercontent.com/dzh0ni/Webshell_Scanner/refs/heads/main/Imagenes/webshell_scanner.jpg)
 
-# 🕷️ Webshell Scanner (Unified)
+# 🐚 WebShell Scanner (Unified)
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Active-success)
+![Platform](https://img.shields.io/badge/platform-Kali%20%7C%20Parrot%20%7C%20Arch-blue?style=flat-square)
+![Python](https://img.shields.io/badge/python-3.8%2B-yellow?style=flat-square)
+![License](https://img.shields.io/github/license/dzh0ni/Webshell_Scanner?style=flat-square)
+![Last commit](https://img.shields.io/github/last-commit/dzh0ni/Webshell_Scanner?style=flat-square)
+![Status](https://img.shields.io/badge/status-active-success?style=flat-square)
 
-> **Unified Webshell Scanner** — herramienta de pentesting que **unifica `dirb` + `kdirb` + escaneo de webshells** en un solo flujo. Descubre directorios, escanea shells y exporta resultados en `txt`, `json` o `csv`.
+Herramienta de pentesting que **unifica `dirb` + `kdirb` + detección de webshells** en un solo flujo. Descubre directorios, escanea shells y exporta resultados en `txt`, `json` o `csv`.
+
+> ⚠️ **Aviso legal:** Úsala únicamente en sistemas de tu propiedad o con
+> autorización escrita explícita. El uso no autorizado es ilegal.
 
 **Original by [dZh0ni](https://github.com/dzh0ni) · Unified by dZh0ni · v2.0.2**
 
 ---
 
-## 📑 Tabla de contenidos
+## 📋 Tabla de contenidos
 
-- [¿Qué es?](#-qué-es)
 - [Características](#-características)
-- [Arquitectura](#-arquitectura)
+- [Requisitos](#️-requisitos)
 - [Instalación](#-instalación)
-- [Uso rápido](#-uso-rápido)
-- [Ejemplos (ColdBox / HTB)](#-ejemplos-coldbox--htb)
-- [Opciones completas](#-opciones-completas)
+- [Uso](#-uso)
+- [⚠️ Uso importante de la URL](#️-uso-importante-de-la-url)
+- [Opciones](#️-opciones)
+- [Ejemplos](#-ejemplos)
 - [Pipeline kdirb → scanner](#-pipeline-kdirb--scanner)
 - [Formatos de salida](#-formatos-de-salida)
+- [Estructura del proyecto](#-estructura-del-proyecto)
 - [Solución de problemas](#-solución-de-problemas)
 - [Changelog](#-changelog)
-- [Descargo de responsabilidad](#-descargo-de-responsabilidad)
-
----
-
-## 🎯 ¿Qué es?
-
-**Webshell Scanner (Unified)** nace de la fusión de dos herramientas:
-
-| Herramienta | Rol |
-|-------------|-----|
-| **`kdirb.py`** | Descubrimiento de directorios y archivos (fuzzing recursivo, salida JSON) |
-| **`webshell_scanner.py`** | Escaneo de webshells en directorios descubiertos |
-
-Antes eran **dos scripts separados**. Ahora forman un **flujo unificado**:
-
-```
-        ┌─────────────┐      ┌──────────────────────┐
-        │   kdirb.py  │ ───▶ │ kdirb_directories.txt│
-        └─────────────┘      └──────────┬───────────┘
-                                        │
-                                        ▼
-                          ┌──────────────────────────┐
-                          │  webshell_scanner.py     │
-                          │  (-d kdirb_directories)  │
-                          └──────────┬───────────────┘
-                                     │
-                                     ▼
-                          ┌──────────────────────────┐
-                          │  results.json / .csv/.txt│
-                          └──────────────────────────┘
-```
+- [Descargo de responsabilidad](#️-descargo-de-responsabilidad)
+- [Contribuciones](#-contribuciones)
+- [Licencia](#-licencia)
+- [Contacto](#-contacto)
 
 ---
 
 ## ✨ Características
 
-- 🔍 **Descubrimiento de directorios** con `dirb` integrado o wordlist personalizada
-- 🐍 **Escaneo de webshells** con multithreading real (`ThreadPoolExecutor`)
-- 🧠 **Detección de soft-404** (falsos positivos por respuestas 200 genéricas)
-- 🍪 **Soporte de cookies y proxy** (Burp Suite, ZAP)
-- 🔁 **Sesión HTTP reutilizable** (keep-alive → más rápido)
-- 📤 **Exportación** en `txt`, `json` y `csv`
-- 🎨 **Salida coloreada** con `colorama` + barra de progreso con `tqdm`
-- 🖥️ **Multiplataforma** (Linux, macOS, Windows)
+- 🔍 Escaneo de rutas comunes y listas personalizadas (`shelllist.txt`).
+- 🌐 Soporte para HTTP y HTTPS.
+- 🎨 Detección por **código de estado**, **longitud de respuesta** y **firmas**.
+- 🕵️ **Detección de soft-404** para reducir falsos positivos.
+- 📂 **Descubrimiento de directorios con Dirb** (`--dirb`), con wordlist y args personalizables.
+- 🧠 **Fuzzing recursivo** con `kdirb.py` (salida JSON → entrada del scanner).
+- 🍪 Soporte de **cookies** para targets autenticados (`--cookies`).
+- 🌐 Soporte de **proxy** para Burp/ZAP o pivoting (`--proxy`).
+- 🔁 **Sesión HTTP reutilizable** (keep-alive → más rápido).
+- ⏱️ Control de timeout y hilos para escaneos rápidos.
+- 📄 Salida en consola y exportación de resultados (`txt`, `json`, `csv`).
+- 🧩 Ligero: solo depende de `requests` + `colorama` + `tqdm`.
 
 ---
 
-## 🧩 Arquitectura
+## 🛠️ Requisitos
 
-```
-webshell-scanner/
-├── kdirb.py                  # Descubrimiento de directorios/archivos
-├── webshell_scanner.py       # Escaneo de webshells (unificado)
-├── kdirb_directories.txt     # Salida de kdirb → entrada del scanner
-├── shell.txt                 # Lista de nombres de shells a buscar
-├── LICENSE                   # Licencia del proyecto
-├── README.md
-└── requirements.txt
-```
-
-**Dependencias:**
-
-```txt
-requests
-colorama
-tqdm
-```
+- **Python 3.8+** (ya incluido en Kali, ParrotOS y Arch)
+- `pip`
+- **Dirb** (opcional, solo si usas `--dirb`): `sudo apt install -y dirb`
+- Conexión al objetivo (red local o remota)
 
 ---
 
-## ⚙️ Instalación
+## 📦 Instalación
+
+### ✅ Recomendado — Entorno virtual
+
+Aísla las dependencias y evita romper tu sistema:
 
 ```bash
-# 1. Clonar el repo
 git clone https://github.com/dzh0ni/Webshell_Scanner.git
 cd Webshell_Scanner
 
-# 2. Instalar dependencias Python
+python3 -m venv venv
+source venv/bin/activate
 pip install -r requirements.txt
-# o manualmente:
-pip install requests colorama tqdm
-
-# 3. Instalar dirb (opcional, para --dirb)
-sudo apt install -y dirb        # Debian/Ubuntu
-# brew install dirb             # macOS (via homebrew)
 ```
 
----
-
-## 🚀 Uso rápido
+### 🧪 Solo en VM/lab desechable
 
 ```bash
-# Escaneo básico
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt
-
-# Con directorios de kdirb
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt
-
-# Con dirb integrado
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt --dirb
+sudo python3 -m pip install -r requirements.txt
 ```
 
----
+> ⚠️ **Evita `sudo pip` en tu sistema principal.** Puede sobrescribir
+> paquetes del SO (mezcla `apt`/`pacman` con `pip`) y dejar archivos
+> propiedad de `root` difíciles de gestionar. En Kali y Arch recientes
+> incluso se bloquea con el error `externally-managed-environment`.
 
-## 🎯 Ejemplos (ColdBox / HTB)
+### 🏹 Arch Linux (nota extra)
 
-Todos los ejemplos usan el target de práctica **`http://192.168.101.129/`**.
+Arch bloquea `pip` global por defecto. Usa **venv** (recomendado) o, si
+prefieres paquetes del sistema, revisa `pacman` / `yay` (AUR) primero:
 
 ```bash
-# 1) Escaneo básico
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt
+# Opción A: entorno virtual (recomendado)
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
 
-# 2) Con directorios de kdirb
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt
+# Opción B: forzar instalación global (NO recomendado)
+sudo python3 -m pip install -r requirements.txt --break-system-packages
+```
 
-# 3) Con dirb integrado
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt --dirb
+### 🔁 Desactivar el entorno virtual
 
-# 4) Salida JSON + verbose
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json -v
+Cuando termines de usar la herramienta:
 
-# 5) Con proxy (Burp) + cookies
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt --proxy http://127.0.0.1:8080 --cookies "session=abc123"
-
-# 6) Pipeline kdirb → scanner (una línea)
-python3 kdirb.py -u http://192.168.101.129/ -R -d 2 -j && python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json
+```bash
+deactivate
 ```
 
 ---
 
-## 📋 Opciones completas
+## 🚀 Uso
 
-| Flag | Largo | Descripción | Default |
-|------|-------|-------------|---------|
-| `-u` | `--url` | URL objetivo **(requerido)** | — |
-| `-s` | `--shell` | Archivo con lista de shells **(requerido)** | — |
-| `-d` | `--directories` | Archivo de directorios (ej. `kdirb_directories.txt`) | — |
-|      | `--dirb` | Ejecutar Dirb primero para descubrir directorios | `false` |
-|      | `--dirb-wordlist` | Wordlist personalizada para Dirb | — |
-|      | `--dirb-args` | Args extra para dirb (ej. `'-S -r'`) | — |
-| `-t` | `--threads` | Nº de hilos concurrentes | `10` |
-| `-T` | `--timeout` | Timeout de petición (segundos) | `5` |
-| `-o` | `--output` | Archivo de salida | — |
-| `-f` | `--format` | Formato de salida: `txt`, `json`, `csv` | `txt` |
-|      | `--no-verify` | Omitir verificación soft-404 | `false` |
-|      | `--cookies` | Header de cookies (ej. `'session=abc; auth=1'`) | — |
-|      | `--proxy` | Proxy URL (ej. `http://127.0.0.1:8080`) | — |
-| `-v` | `--verbose` | Salida detallada | `false` |
+Sintaxis básica:
+
+```bash
+python3 webshell_scanner.py -u <URL> -s <shelllist>
+```
+
+### Ejemplo rápido
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt
+```
+
+---
+
+## ⚠️ Uso importante de la URL
+
+**Siempre incluye la barra final `/`** al pasar la URL objetivo:
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt
+```
+
+### ¿Por qué la barra final?
+
+El script usa `urljoin()` para construir las rutas. Sin la barra final,
+`urljoin` puede **recortar el último segmento** de la ruta:
+
+| URL que pones               | Resultado            |
+|-----------------------------|----------------------|
+| `https://target.com/`       | ✅ correcto          |
+| `https://target.com/admin/` | ✅ correcto          |
+| `https://target.com/admin`  | ❌ pierde `/admin`   |
+
+**Regla:** si escaneas un subdirectorio, **siempre** termina en `/`.
+
+```bash
+✅ https://target.com/admin/
+❌ https://target.com/admin
+```
+
+> 💡 **Nota:** el script normaliza la URL al arrancar (añade `http://` si
+> falta y colapsa barras duplicadas), pero **no puede adivinar** si querías
+> escanear un subdirectorio sin barra final. Por eso la regla sigue vigente.
+
+---
+
+## 🎛️ Opciones
+
+| Flag | Descripción | Por defecto |
+|------|-------------|-------------|
+| `-u, --url` | URL objetivo (incluir `/` final) | **requerido** |
+| `-s, --shell` | Archivo con la lista de rutas/shells | **requerido** |
+| `-d, --directories` | Archivo con lista de directorios a escanear | — |
+| `--dirb` | Ejecutar Dirb antes del escaneo | `off` |
+| `--dirb-wordlist` | Wordlist personalizada para Dirb | — |
+| `--dirb-args` | Argumentos extra para Dirb (ej. `'-S -r'`) | — |
+| `-t, --threads` | Número de hilos concurrentes | `10` |
+| `-T, --timeout` | Timeout por petición (segundos) | `5` |
+| `-o, --output` | Guardar resultados en archivo | — |
+| `-f, --format` | Formato de salida: `txt`, `json`, `csv` | `txt` |
+| `--no-verify` | Omitir verificación soft-404 | `off` |
+| `--cookies` | Cookies para escaneos autenticados | — |
+| `--proxy` | Proxy (ej. `http://127.0.0.1:8080`) | — |
+| `-v, --verbose` | Salida detallada | `off` |
+| `-h, --help` | Mostrar ayuda | — |
+
+---
+
+## 💡 Ejemplos
+
+**Escaneo básico:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt
+```
+
+**Subdirectorio (¡ojo con la barra final!):**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/uploads/ -s shelllist.txt
+```
+
+**Guardar resultados en JSON y modo verbose:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -o found.json -f json -v
+```
+
+**Ajustar hilos y timeout:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -t 20 -T 8
+```
+
+**Escaneo autenticado a través de proxy (Burp):**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt \
+  --cookies "PHPSESSID=abc123; auth=1" --proxy http://127.0.0.1:8080
+```
+
+**Descubrimiento de directorios con Dirb:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt --dirb
+```
+
+**Dirb con wordlist y args personalizados:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt \
+  --dirb --dirb-wordlist /usr/share/wordlists/dirb/big.txt --dirb-args "-S -r"
+```
+
+**Escanear una lista de directorios concreta:**
+
+```bash
+python3 webshell_scanner.py -u https://target.com/ -s shelllist.txt -d dirs.txt
+```
 
 ---
 
@@ -186,14 +247,14 @@ El flujo recomendado en un pentest:
 python3 kdirb.py -u http://192.168.101.129/ -R -d 2 -j
 
 # Paso 2: escanear webshells en los directorios descubiertos
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json
+python3 webshell_scanner.py -u http://192.168.101.129/ -s shelllist.txt -d kdirb_directories.txt -o results.json -f json
 ```
 
 **Todo en una línea:**
 
 ```bash
 python3 kdirb.py -u http://192.168.101.129/ -R -d 2 -j && \
-python3 webshell_scanner.py -u http://192.168.101.129/ -s shell.txt -d kdirb_directories.txt -o results.json -f json
+python3 webshell_scanner.py -u http://192.168.101.129/ -s shelllist.txt -d kdirb_directories.txt -o results.json -f json
 ```
 
 ---
@@ -242,16 +303,39 @@ http://192.168.101.129/index.php
 
 ---
 
-## 🛠️ Solución de problemas
+## 📁 Estructura del proyecto
+
+```
+Webshell_Scanner/
+├── Imagenes/
+│   └── webshell_scanner.jpg   # Logo del proyecto
+├── kdirb.py                   # Descubrimiento de directorios/archivos
+├── webshell_scanner.py        # Script principal (unificado)
+├── kdirb_directories.txt      # Salida de kdirb → entrada del scanner
+├── shelllist.txt              # Lista de rutas por defecto
+├── requirements.txt           # Dependencias
+├── CHANGELOG.md               # Historial de cambios
+├── README.md                  # Este archivo
+└── LICENSE
+```
+
+> 💡 **Nota:** La wordlist `shelllist.txt` puede personalizarse o reemplazarse
+> con la tuya propia usando el parámetro `-s / --shell`.
+
+---
+
+## 🩺 Solución de problemas
 
 | Problema | Causa | Solución |
 |----------|-------|----------|
-| `Dirb is not installed` | Falta dirb | `sudo apt install -y dirb` |
-| Muchos falsos positivos | Servidor con soft-404 | **No** uses `--no-verify` (déjalo activado) |
-| Escaneo lento | Pocos hilos | Sube `-t 20` o `-t 30` |
-| Timeouts frecuentes | Servidor lento / red | Sube `-T 10` |
-| `ModuleNotFoundError` | Faltan deps | `pip install requests colorama tqdm` |
-| Proxy no funciona | Formato incorrecto | Usa `--proxy http://127.0.0.1:8080` (con esquema) |
+| No encuentra nada | Falta la barra final en la URL | Añade `/` al final |
+| `error: the following arguments are required: -s/--shell` | No pasaste lista de shells | Usa `-s shelllist.txt` |
+| `Dirb is not installed` | `dirb` no está en el PATH | `sudo apt install -y dirb` |
+| `externally-managed-environment` | `pip` bloqueado por el SO | Usa un entorno virtual |
+| `ModuleNotFoundError` | Dependencias no instaladas | `pip install -r requirements.txt` |
+| `command not found: python3` | Python no instalado | `sudo apt install python3` (Kali/Parrot) o `sudo pacman -S python` (Arch) |
+| Escaneo muy lento | Timeout alto / pocos hilos | Baja `-T`, sube `-t` |
+| Falsos positivos | Firmas genéricas | Revisa manualmente o quita `--no-verify` |
 
 ---
 
@@ -269,24 +353,34 @@ http://192.168.101.129/index.php
 
 ---
 
-## ⚠️ Descargo de responsabilidad
+## ⚖️ Descargo de responsabilidad
 
-> Esta herramienta está destinada **únicamente a pruebas de seguridad autorizadas**, laboratorios de práctica (HTB, THM, VMs propias) y auditorías con **permiso explícito por escrito**.
->
-> El uso contra sistemas sin autorización es **ilegal** y **ético y moralmente reprochable**. El autor **no se hace responsable** de ningún uso indebido.
->
-> **Úsala con responsabilidad. Hackea éticamente. 🫡**
-
----
-
-## 📜 Licencia
-
-MIT License — ver [LICENSE](LICENSE) para más detalles.
+Esta herramienta se proporciona **únicamente con fines educativos y de
+auditoría autorizada**. El autor no se hace responsable del uso indebido.
+Asegúrate de contar con permiso explícito antes de escanear cualquier
+sistema. **El pentesting sin autorización es un delito.**
 
 ---
 
-<p align="center">
-  <b>Hecho con 🩸 por dZh0ni</b><br>
-  <a href="https://github.com/dzh0ni/Webshell_Scanner">github.com/dzh0ni/Webshell_Scanner</a>
+## 🤝 Contribuciones
+
+Las contribuciones son bienvenidas. Si tienes ideas para mejorar este repositorio o encuentras algún problema, siéntete libre de abrir un pull request o issue.
+Al enviar una contribución aceptas que se publique bajo la licencia de este repositorio.
+
+---
+
+## 📄 Licencia
+
+Este repositorio (el código, la estructura y los textos) se publica bajo la licencia incluida en el archivo `LICENSE`.
+
+Las listas y enlaces de terceros pertenecen a sus respectivos autores y se rigen por las licencias de sus proyectos originales, no por la de este repositorio.
+
+---
+
+## 📧 Contacto
+
+- 👥 **dZh0ni:** [Telegram](https://t.me/dZh0ni_Dev) — Mantenedor del repositorio
+
+<p align="right">
+  <img src="https://img.shields.io/badge/Developer%20by-dZh0ni-blue?style=flat-square" alt="NG">
 </p>
-````
