@@ -25,16 +25,16 @@ ACat-src.zip
 ACat-附数据库驱动.jar
 ACat-附数据库驱动-jdk1.5.jar
 accept_language.php
-accept_language.txt	
+accept_language.txt
 Adminer - Compact database management.php
 Ajax_PHP Command Shell.php
 Ajax_PHP_Command_Shell.php
-Ajax_PHP Command Shell.txt	
+Ajax_PHP Command Shell.txt
 AK-74 Security Team.php
 AK-74 Security Team Web Shell Beta Version.php
-AK-74 Security Team Web Shell Beta Version.txt	
-alfa3.1.php	
-alfa3.1.txt	
+AK-74 Security Team Web Shell Beta Version.txt
+alfa3.1.php
+alfa3.1.txt
 alfa3.php
 alfa-obfuscated.php
 alfashell3
@@ -46,10 +46,9 @@ angel.php
 Ani-Shell.php
 Antak Webshell.aspx
 Antichat Shell. Modified by Go0o$E.php
-Antichat Shell. Modified by Go0o$E.txt	
+Antichat Shell. Modified by Go0o$E.txt
 Antichat Shell.php
-Antichat Shell.txt	
-Antichat Shell v1.3.php	
+Antichat Shell.txt
 Antichat Shell v1.3.php
 Antichat_Shell_v1.3.php
 Antichat Socks5 Server v 1.0.php
@@ -88,20 +87,18 @@ axis2 利用小工具cat.aar.zip
 axis2 利用小工具cat.pdf
 Ayyildiz Tim  -AYT- Shell v 2.1 Biz.php
 Ayyildiz Tim -AYT- Shell v 2.1 Biz.php
-Ayyildiz Tim  -AYT- Shell v 2.1 Biz.txt	
 Ayyildiz Tim  -AYT- Shell v 2.1 Biz.txt
 azrail 1.0 by C-W-M.php
-aZRaiLPhp v1.0.php	
 aZRaiLPhp v1.0.php
 aZRaiLPhp_v1.0.php
 b374k-2.7.php
 B374k Beta ShElL V1.php
 b374k-mini-shell.php
 b374k-mini-shell-php.php.php
-b374k-mini-shell-php.php.txt	
+b374k-mini-shell-php.php.txt
 b374k.php
 b374k.php.php
-b374k.php.txt	
+b374k.php.txt
 Back Connect.php
 backdoor.c
 backdoorfr.php
@@ -109,7 +106,7 @@ Backdoor php v0.1 Coded By Charlichaplin.php
 BackerHack JSP Manage-System 1.0.jsp
 Backup script on server.php
 backupsql.php
-backupsql.txt	
+backupsql.txt
 base64.jspx
 base64.md
 bdotw44shell.php
@@ -129,38 +126,37 @@ bypass_RCE_php.gif
 bypass safemodel.php
 by.php
 c0derz shell [csh] v. 0.1.1 release.php
-c0derz shell [csh] v. 0.1.1 release.txt	
+c0derz shell [csh] v. 0.1.1 release.txt
 c100.php
 (C)2006,Great.php
 C2007Shell v. 1.0 pre-release build #16 Modded by Adora & u9 h4c93r.php
 c999shell.php
 c99_locus7s.php
-c99_locus7s.txt	
+c99_locus7s.txt
 c99_madnet.php
-c99_madnet.txt	
+c99_madnet.txt
 C99madShell v. 2.0 madnet edition.php
-C99madShell v. 2.0 madnet edition.txt	
+C99madShell v. 2.0 madnet edition.txt
 C99madShell v. 3.0 BLOG edition.php
 c99.php
-c99_PSych0.php	
 c99_PSych0.php
 c99shell.php
 C99Shell v. 1.0 beta (5.02.2005).php
-C99Shell v. 1.0 beta (5.02.2005).txt	
+C99Shell v. 1.0 beta (5.02.2005).txt
 C99Shell v. 1.0 pre-release build(safe-mode).php
-C99Shell v. 1.0 pre-release build(safe-mode).txt	
-c99.txt	
+C99Shell v. 1.0 pre-release build(safe-mode).txt
+c99.txt
 c99ud.php
 c99unlimited.php
 c99_w4cking.php
-c99_w4cking.txt	
+c99_w4cking.txt
 c99_webshell.php
 caidao-20141213.zip
 caidao-20160622.zip
 caidao.jsp
 Carbylamine PHP Encoder.php
 CasuS 1.5.php
-CasuS 1.5.txt	
+CasuS 1.5.txt
 cat.jar
 cat.jsp
 cat.jspx
@@ -188,7 +184,7 @@ cmd-asp-5.1.asp
 cmdasp.asp
 CmdAsp.asp
 CmdAsp.asp.txt.asp
-CmdAsp.asp.txt.txt	
+CmdAsp.asp.txt.txt
 cmdasp.aspx
 cmd.aspx
 cmd.c
@@ -233,16 +229,16 @@ Create jsp_shell
 CREDITS
 Crystal.php
 Crystal shell.php
-Crystal shell.txt	
+Crystal shell.txt
 CrystalShell v.1.php
-CrystalShell v.1.txt	
-Crystal.txt	
+CrystalShell v.1.txt
+Crystal.txt
 css1.jsp
 css.jsp
 CTT Shell.php
-CTT Shell.txt	
+CTT Shell.txt
 ctt_sh.php
-ctt_sh.txt	
+ctt_sh.txt
 Customize.asmx
 customize.js
 Customize.soap
@@ -250,13 +246,12 @@ cw.php
 CWShellDumper.php
 cybershell.php
 Cyber Shell.php
-cybershell.txt	
-Cyber Shell.txt	
-Cyber Shell (v 1.0).php	
+cybershell.txt
+Cyber Shell.txt
 Cyber Shell (v 1.0).php
 CyberSpy5.Asp
 CyberSpy5.Asp.txt.asp
-CyberSpy5.Asp.txt.txt	
+CyberSpy5.Asp.txt.txt
 d00r_py3.py
 darkBC.py.txt
 DAws.php
@@ -264,7 +259,7 @@ db_mysql.class.php
 db_mysql_error.inc.php
 dC3 Security Crew Shell PRiV.php
 dC3_Security_Crew_Shell_PRiV.php
-dC3 Security Crew Shell PRiV.txt	
+dC3 Security Crew Shell PRiV.txt
 dc.pl
 DDoS attack.php
 Deface Keeper 0.2.php
@@ -280,7 +275,6 @@ devshell.asp
 devshell.cfm
 devshell.md
 Dive_Shell_1.0_Emperor_Hacking_Team.php
-Dive Shell 1.0 - Emperor Hacking Team.php	
 Dive Shell 1.0 - Emperor Hacking Team.php
 Dive Shell 1.0 – Emperor Hacking Team.php
 DJ团队.asp
@@ -290,22 +284,22 @@ dns.php
 download 下载文件.asp
 dq.php
 DTool Pro.php
-DTool Pro.txt	
+DTool Pro.txt
 Dx.php
 DxShell.1.0.php
-DxShell.1.0.txt	
+DxShell.1.0.txt
 DxShell v1.0.php
-DxShell v1.0.txt	
-Dx.txt	
+DxShell v1.0.txt
+Dx.txt
 Edited By KingDefacer.php
 EFSO_2.txt.asp
-EFSO_2.txt.txt	
+EFSO_2.txt.txt
 EgY_SpIdEr ShElL V2.php
 ekin0x.php
 Elmali Seker.asp
 ELMALISEKER Backd00r.asp
 Elmaliseker.txt.asp
-Elmaliseker.txt.txt	
+Elmaliseker.txt.txt
 erne.php
 Evilc0der.php
 ex0shell.php
@@ -336,38 +330,37 @@ g3.php
 Gamma Web Shell.cgi
 Gamma Web Shell Perl-Cgi
 Gamma Web Shell.php
-Gamma Web Shell.txt	
+Gamma Web Shell.txt
 gdog.py
 get.php
 GetShell.html
 gfs_sh.php
-gfs_sh.txt	
+gfs_sh.txt
 GFS Web-Shell.php
-GFS Web-Shell.txt	
+GFS Web-Shell.txt
 GFS web-shell ver 3.1.7 - PRiV8.php
 GFS web-shell ver 3.1.7 – PRiV8.php
 GFS_web-shell_ver_3.1.7_-_PRiV8.php
-GFS web-shell ver 3.1.7 - PRiV8.txt	
+GFS web-shell ver 3.1.7 - PRiV8.txt
 gif87a.jpg
 gif89a.asp
 gif89a.jpg
 GO.cgi.pl
 go-shell Perl-Cgi
 go-shell.php
-go-shell.txt	
+go-shell.txt
 GPL
 GRP WebShell 2.0 release build 2018
 GRP WebShell 2.0 release build 2018 (C)2006,Great.php
-GRP WebShell 2.0 release build 2018 (C)2006,Great.txt	
+GRP WebShell 2.0 release build 2018 (C)2006,Great.txt
 h4ck_Door.asp
-h4ntu shell [powered by tsoi].php	
 h4ntu shell [powered by tsoi].php
 h4ntu_shell_[powered_by_tsoi].php
 haccess.php
 hahahaha小马.JSp
 hec.aspx
 hiddens shell v1.php
-hiddens shell v1.txt	
+hiddens shell v1.txt
 hideme.cpp
 hkmjj.asp
 hmass (priv8 mass defacor).pl
@@ -385,9 +378,9 @@ icmpsh-s.c
 img.jpg
 iMHaBiRLiGi.php FTP.php
 iMHaBiRLiGi Php FTP.php
-iMHaBiRLiGi Php FTP.txt	
+iMHaBiRLiGi Php FTP.txt
 iMHaPFtp.php
-iMHaPFtp.txt	
+iMHaPFtp.txt
 include.ashx
 includer.php
 includer.txt
@@ -395,14 +388,14 @@ inc.pl
 index
 inDEXER And ReaDer.asp
 indexer.asp.txt.asp
-indexer.asp.txt.txt	
+indexer.asp.txt.txt
 index.htm
 index.php
 I.N.F HACKING CENTER.asp
 __init__.py
 ipcheck.php
 ironshell.php
-ironshell.txt	
+ironshell.txt
 JFIF.asp
 JFIF.jpg
 JFoler 1.0.jsp
@@ -427,7 +420,6 @@ JspSpy Private Codz By - Ninty.jsp
 Jspspy web~shell V1.0 ※MADE by 孤水绕城 QQ540410588.jsp
 JspTqz.jsp
 JspWebshell 1.2 JSP
-JspWebshell 1.2.php	
 JspWebshell 1.2.php
 JspWebshell_1.2.php
 JspWebShell By 绝对零度.asp
@@ -437,20 +429,19 @@ Jsp反弹shell.txt
 JSRat.ps1
 ka0tic.pl
 kacak.php
-KAdot Universal Shell v0.1.6.php	
 KAdot Universal Shell v0.1.6.php
 KAdot_Universal_Shell_v0.1.6.php
 KA_uShell 0.1.6.php
-KA_uShell 0.1.6.txt	
+KA_uShell 0.1.6.txt
 killnc.php
 klasvayv.asp.txt.asp
-klasvayv.asp.txt.txt	
+klasvayv.asp.txt.txt
 Knull Shell.php
 KOA ASP类 WebShell扫描工具.asp
 kolang-bypass.php
 kral.php
 lamashell.php
-lamashell.txt	
+lamashell.txt
 lama's'hell v. 3.0.php
 laudanum.php
 LICENSE
@@ -477,14 +468,13 @@ livehack.py
 liveterm.py
 liz0zim.php
 Liz0ziM Private Safe Mode Command
-Liz0ziM Private Safe Mode Command Execuriton Bypass Exploit.php	
 Liz0ziM Private Safe Mode Command Execuriton Bypass Exploit.php
 llehs.py
 Loaderz WEB Shell.php
-Loaderz WEB Shell.txt	
+Loaderz WEB Shell.txt
 Loader'z WEB Shell v 0.1.0.2.php
 load_shell.php
-load_shell.txt	
+load_shell.txt
 logger.py
 logger小马.jsp
 login.jsp
@@ -496,7 +486,6 @@ lostDC shell.php
 LOTFREE PHP Backdoor v1.5.php
 lurm_safemod_on.cgi.pl
 Macker’s Private.phpShell.php
-Macker's Private PHPShell.php	
 Macker's Private PHPShell.php
 magiccoder.php
 make2.php
@@ -505,7 +494,7 @@ makewar.sh
 MANIFEST.MF
 Matamu Mat.php
 matamu.php
-matamu.txt	
+matamu.txt
 megabor.php
 micro.php
 Micro_Webshell.php
@@ -517,7 +506,7 @@ mof提权带回显带清楚命令版本.php
 moon_1php.php
 Moroccan Spamers Ma-EditioN By GhOsT.php
 Moroccan_Spamers_Ma-EditioN_By_GhOsT.php
-Moroccan Spamers Ma-EditioN By GhOsT.txt	
+Moroccan Spamers Ma-EditioN By GhOsT.txt
 MSF_README
 msf_webacoo_module.rb
 mssql.asp
@@ -527,56 +516,54 @@ mycode12.cfm
 My friend.php
 myshell.php
 MyShell.php
-MyShell.txt	
+MyShell.txt
 mysql.aspx
 Mysql Database.jsp
 Mysql interface v1.0.php
 Mysql_interface_v1.0.php
-Mysql interface v1.0.txt	
+Mysql interface v1.0.txt
 MYSQL Manager -Asp.net Silic Group Hacker Army专用版本.aspx
 mysql.php
 mysql_tool.php
-mysql_tool.txt	
-mysql.txt	
+mysql_tool.txt
+mysql.txt
 Mysql udf by M4ster.php
-MySQL Web Interface Version 0.8.php	
 MySQL Web Interface Version 0.8.php
 MySQL_Web_Interface_Version_0.8.php
 MySQL Web Shell.php
 mysql脱库.php
 navicat_tunnel.php
 NCC-Shell.php
-NCC-Shell.txt	
+NCC-Shell.txt
 NCC Shell v1.0.0.php
 nc.exe
 NetworkFileManagerPHP.php
-NetworkFileManagerPHP.txt	
+NetworkFileManagerPHP.txt
 NFM 1.8.php
-NFM 1.8.txt	
+NFM 1.8.txt
 NGH.php
-NGH.txt	
+NGH.txt
 ngx_http_pwnginx.c
 NIX REMOTE WEB SHELL.php
-NIX REMOTE WEB SHELL.txt	
+NIX REMOTE WEB SHELL.txt
 NIX REMOTE WEB-SHELL v.0.5 alpha
-NIX REMOTE WEB-SHELL v.0.5 alpha Lite Public Version.php	
 NIX REMOTE WEB-SHELL v.0.5 alpha Lite Public Version.php
 NIX_REMOTE_WEB-SHELL_v.0.5_alpha_Lite_Public_Version.php
 Non-alphanumeric.php
 nshell.php
-nshell.txt	
+nshell.txt
 nShell v1.0.php
 nst.php
 nstview.php
 nsT View.php
-nstview.txt	
+nstview.txt
 nsTView v2.1.php
-nsTView v2.1.txt	
+nsTView v2.1.txt
 ntdaddy.asp
 NTDaddy  v1.9.asp
 NTDaddy v1.9.asp
 NTDaddy v1.9.php
-NTDaddy v1.9.txt	
+NTDaddy v1.9.txt
 ntunnel_mysql.php
 obfuscated-phpshell.php
 obfuscated-punknopass.php
@@ -600,37 +587,36 @@ paxmac.jspx
 PcAnywhere提权 Bin版本.asp
 perlcmd.cgi
 perl-reverse-shell.pl
-Perl Web Shell by RST-GHC.pl	
 Perl Web Shell by RST-GHC.pl
 Perl Web Shell by RST-GHC PL
 PHANTASMA.php
-PHANTASMA.txt	
+PHANTASMA.txt
 php-backdoor.php
-php-backdoor.txt	
+php-backdoor.txt
 Php Backdoor v 1.0 by ^Jerem.php
 php-findsock-shell.php
 php-include-w-shell.php
-php-include-w-shell.txt	
+php-include-w-shell.txt
 phpinfo.php
 pHpINJ.php
-pHpINJ.txt	
+pHpINJ.txt
 PHPJackal.php
-PHPJackal.txt	
+PHPJackal.txt
 PHPJackal v1.9.php
 php MySQL Database Backup Script.php
 phppng.png
 phpRemoteView.php
 PHPRemoteView.php
-phpRemoteView.txt	
+phpRemoteView.txt
 php-reverse-shell.php
 phpshell17.php
 PhpShell 2.0.php
 PHP-Shell-Detector-master.zip
 PHP Shell.php
-PHP Shell.txt	
+PHP Shell.txt
 PhpSpy Ver 2006 Perl-Cgi
 PhpSpy Ver 2006.php
-PhpSpy Ver 2006.txt	
+PhpSpy Ver 2006.txt
 phpwebbackup.php
 PHP Web Shell by oTTo.php
 pHp一句话扫描脚本程序.php
@@ -643,8 +629,8 @@ php读取iis.php
 PH Vayv.php
 PH_Vayv.php
 PHVayv.php
-PH Vayv.txt	
-PHVayv.txt	
+PH Vayv.txt
+PHVayv.txt
 Phyton Shell.py
 pico_shell.php
 ping.c
@@ -660,14 +646,13 @@ pps-v4.0.pl
 pre-applypatch.sample
 pre-commit.sample
 Predator.php
-Predator.txt	
+Predator.txt
 pre-merge-commit.sample
 prepare-commit-msg.sample
 pre-push.sample
 pre-rebase.sample
 pre-receive.sample
 print.png
-Private-i3lue.php	
 Private-i3lue.php
 Private x0rg Web Hosting Bypass.php
 proxy.asp
@@ -680,7 +665,7 @@ pwnginx.h
 pwnginx-master.zip
 pwnshell - an interactive jsp shell.jsp
 pws.php
-pws.txt	
+pws.txt
 pyspy.py
 qsd-php-backdoor.php
 r00t.php
@@ -689,19 +674,19 @@ r00ts无FSO组建大马.asp
 R0XEM ShElL.php
 r57.biz Dq99Shell.php
 r57_iFX.php
-r57_iFX.txt	
+r57_iFX.txt
 r57_kartal.php
-r57_kartal.txt	
+r57_kartal.txt
 r57_Mohajer22.php
-r57_Mohajer22.txt	
+r57_Mohajer22.txt
 r57.php
 r57shell127.php
 r57shell1.40.php
 r57shell2.0.php
 r57shell.php
-r57shell.txt	
+r57shell.txt
 r57shell v.1.42 - Edited By KingDefacer.php
-r57.txt	
+r57.txt
 radhat.asp
 rcpexp.pl
 reader.asp.txt.asp
@@ -713,7 +698,7 @@ Readme.md
 README.md
 readme.txt
 Readme.txt
-RedhatC99 [login=redhat-pass=root]	
+RedhatC99 [login=redhat-pass=root]
 RedhatC99 [login=redhat-pass=root].php
 RedHat Hacker.asp
 RedHat Hacker.asp明文版.asp
@@ -993,3 +978,5 @@ ZyklonShell.php
 银河舰队大马_2014版.asp
 银河舰队大马_2015专版asp大马.asp
 零魂PHP一句话木马客户端.htm
+.gitignore
+4.png
